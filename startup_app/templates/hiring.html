@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Hiring now{% endblock %}
+{% block content %}
+<h2>Startups hiring now</h2>
+<form class="filters" method="get" action="{{ url_for('hiring_page') }}">
+  <select name="sector"><option value="">All sectors</option>
+    {% for s in sectors %}<option value="{{ s }}" {% if sector == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn">Filter</button>
+  <a class="btn alt" href="{{ url_for('hiring_page') }}">Reset</a>
+</form>
+<table>
+  <tr><th>Startup</th><th>Sector</th><th>Area</th><th>Open roles</th><th></th></tr>
+  {% for s in startups %}
+  <tr><td>{{ s.name }}</td><td>{{ s.sector }}</td><td>{{ s.location }}</td>
+      <td>{{ s.hiring_roles or "Open roles" }}</td>
+      <td style="white-space:nowrap">
+        <a href="{{ url_for('map_page', q=s.name) }}">See on map</a>
+        {% if s.website and s.website.startswith(("http://", "https://")) %} &nbsp; <a href="{{ s.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+      </td></tr>
+  {% else %}
+  <tr><td colspan="5">No startups are hiring right now. Open the <a href="{{ url_for('map_page') }}">map</a> to explore all startups.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

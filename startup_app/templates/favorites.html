@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My favorites{% endblock %}
+{% block content %}
+<h2>My favorites</h2>
+<table>
+  <tr><th>Name</th><th>Sector</th><th>Area</th><th>Stage</th><th>Funding (₹ Cr)</th><th></th></tr>
+  {% for s in startups %}
+  <tr><td>{{ s.name }}</td><td>{{ s.sector }}</td><td>{{ s.location }}</td><td>{{ s.funding_stage }}</td><td>{{ s.funding_amount_cr }}</td>
+      <td><form method="post" action="{{ url_for('toggle_favorite', startup_id=s.id) }}"><button class="small">Remove</button></form></td></tr>
+  {% else %}
+  <tr><td colspan="6">Nothing saved yet. Open the <a href="{{ url_for('map_page') }}">map</a> and press Save next to a startup.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

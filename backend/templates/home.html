@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Interactive Bengaluru Startup Map</h1>
+  <p>Explore Bengaluru's startup ecosystem by sector, funding stage and location.</p>
+  <a class="btn" href="{{ url_for('map_page') }}">Open the map</a>
+</div>
+<div class="stat"><b>{{ total }}</b>startups on the map</div>
+{% endblock %}

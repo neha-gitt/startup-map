@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h2>Startups waiting for approval</h2>
+<table>
+  <tr><th>Name</th><th>Sector</th><th>Area</th><th>Stage</th><th></th></tr>
+  {% for s in pending %}
+  <tr><td>{{ s.name }}</td><td>{{ s.sector }}</td><td>{{ s.location }}</td><td>{{ s.funding_stage }}</td>
+      <td style="white-space:nowrap">
+        <form method="post" action="{{ url_for('admin_approve', startup_id=s.id) }}" style="display:inline"><button class="small">Approve</button></form>
+        <form method="post" action="{{ url_for('admin_reject', startup_id=s.id) }}" style="display:inline"
+              onsubmit='return confirm({{ ("Reject " ~ s.name ~ " and delete the request?")|tojson }});'><button class="small">Reject</button></form>
+      </td></tr>
+  {% else %}
+  <tr><td colspan="5">Nothing waiting for approval.</td></tr>
+  {% endfor %}
+</table>
+
+<h2 style="margin-top:32px">Startups on the map</h2>
+<form class="filters" method="get" action="{{ url_for('admin_page') }}">
+  <input type="text" name="q" placeholder="Search by name" value="{{ q }}">
+  <button class="btn">Search</button>
+  <a class="btn alt" href="{{ url_for('admin_page') }}">Reset</a>
+</form>
+<p>{{ live_total }} found{% if live_total > live|length %} (showing the first {{ live|length }} - search to narrow down){% endif %}</p>
+<table>
+  <tr><th>Name</th><th>Sector</th><th>Area</th><th>Stage</th><th></th></tr>
+  {% for s in live %}
+  <tr><td>{{ s.name }}</td><td>{{ s.sector }}</td><td>{{ s.location }}</td><td>{{ s.funding_stage }}</td>
+      <td><form method="post" action="{{ url_for('admin_remove', startup_id=s.id) }}"
+                onsubmit='return confirm({{ ("Remove " ~ s.name ~ " from the map permanently?")|tojson }});'>
+            <input type="hidden" name="q" value="{{ q }}"><button class="small">Remove</button></form></td></tr>
+  {% else %}
+  <tr><td colspan="5">No startups found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

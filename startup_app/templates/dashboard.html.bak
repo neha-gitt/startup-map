@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My startup{% endblock %}
+{% block content %}
+<h2>My startup</h2>
+<table>
+  <tr><th>Name</th><th>Sector</th><th>Area</th><th>Status</th></tr>
+  {% for s in startups %}
+  <tr><td>{{ s.name }}</td><td>{{ s.sector }}</td><td>{{ s.location }}</td>
+      <td>{% if s.status == 'pending' %}<span class="badge">Waiting for admin approval</span>{% else %}Live on the map{% endif %}</td></tr>
+  {% else %}
+  <tr><td colspan="4">You haven't added a startup yet. Use the form below.</td></tr>
+  {% endfor %}
+</table>
+<div class="card formcard" style="margin-top:20px">
+  <h3>Add your startup</h3>
+  <form method="post" action="{{ url_for('dashboard_add') }}">
+    <label>Name</label><input name="name" required>
+    <label>Sector</label><select name="sector">{% for s in sectors %}<option>{{ s }}</option>{% endfor %}</select>
+    <label>Founded year</label><input name="founded_year" type="number" min="1990" max="2026">
+    <label>Area</label><select name="location">{% for a in areas %}<option>{{ a }}</option>{% endfor %}</select>
+    <label>Funding stage</label><select name="funding_stage">{% for s in stages %}<option>{{ s }}</option>{% endfor %}</select>
+    <label>Funding amount (₹ Cr)</label><input name="funding_amount_cr" type="number" step="0.01" min="0" value="0">
+    <label>Website</label><input name="website" type="url" placeholder="https://">
+    <p style="color:#555;font-size:.9rem">Your pin is placed in the middle of the area you choose.</p>
+    <p><button class="btn">Submit for approval</button></p>
+  </form>
+</div>
+{% endblock %}

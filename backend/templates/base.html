@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bengaluru Startup Map{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+    nav { background: #1f3a5f; padding: 12px 20px; display: flex; gap: 18px; align-items: center; }
+    nav a { color: #fff; text-decoration: none; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .stat { display: inline-block; background: #fff; border-radius: 10px; padding: 16px 28px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .stat b { display: block; font-size: 2rem; color: #1f3a5f; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+    .btn { display: inline-block; background: #1f3a5f; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; text-decoration: none; cursor: pointer; font: inherit; }
+    .btn.alt { background: #6b7b8c; }
+    form.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input, select { padding: 7px; border: 1px solid #ccd; border-radius: 6px; font: inherit; }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('home') }}">Bengaluru Startup Map</a>
+  <a href="{{ url_for('map_page') }}">Map</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

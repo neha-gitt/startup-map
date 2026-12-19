@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Map - Bengaluru Startup Map{% endblock %}
+{% block content %}
+<form class="filters" method="get" action="{{ url_for('map_page') }}">
+  <input type="text" name="q" placeholder="Search by name" value="{{ selected.q }}">
+  <select name="sector"><option value="">All sectors</option>
+    {% for s in sectors %}<option value="{{ s }}" {% if selected.sector == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <select name="funding_stage"><option value="">All funding stages</option>
+    {% for s in stages %}<option value="{{ s }}" {% if selected.funding_stage == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <select name="location"><option value="">All areas</option>
+    {% for l in locations %}<option value="{{ l }}" {% if selected.location == l %}selected{% endif %}>{{ l }}</option>{% endfor %}
+  </select>
+  <button class="btn">Filter</button>
+  <a class="btn alt" href="{{ url_for('map_page') }}">Reset</a>
+</form>
+<div class="card">
+  {{ map_html|safe }}
+  <p>Click a marker for startup details. Use the layers button (top right of the map) to switch the heatmap on.</p>
+</div>
+<h3>{{ startups|length }} startup{{ '' if startups|length == 1 else 's' }} shown</h3>
+<table>
+  <tr><th>Name</th><th>Sector</th><th>Area</th><th>Stage</th><th>Founded</th>{% if current_user.is_authenticated and current_user.role == 'user' %}<th></th>{% endif %}</tr>
+  {% for s in startups %}
+  <tr><td>{{ s.name }}</td><td>{{ s.sector }}</td><td>{{ s.location }}</td><td>{{ s.funding_stage }}</td><td>{{ s.founded_year }}</td>
+    {% if current_user.is_authenticated and current_user.role == 'user' %}
+    <td><form method="post" action="{{ url_for('toggle_favorite', startup_id=s.id) }}"><button class="small">{{ 'Saved - remove' if s.id in favorite_ids else 'Save' }}</button></form></td>
+    {% endif %}
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No startups match these filters.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

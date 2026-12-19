@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{% set violet = [("Whitefield",450,40),("Marathahalli",450,100),("Outer Ring Road",450,160),("Bellandur",400,210),("HSR Layout",400,270),("Electronic City",340,400)] %}
+{% set green = [("Yelahanka",150,40),("Hebbal",150,100),("CV Raman Nagar",200,150),("Indiranagar",200,210),("Koramangala",200,270),("BTM Layout",200,330),("Jayanagar",150,400)] %}
+<section class="home-hero">
+  <div>
+    <h1>See where Bengaluru builds.</h1>
+    <p class="lead">{{ total }} startups, mapped by area, sector and funding stage. Pick a neighbourhood and see who works there.</p>
+    <div class="home-actions">
+      <a class="btn" href="{{ url_for('map_page') }}">Open the map</a>
+      {% if not current_user.is_authenticated %}<a class="btn alt" href="{{ url_for('register') }}">Create an account</a>{% endif %}
+    </div>
+  </div>
+  <figure class="metro-panel">
+    <svg viewBox="0 0 660 430" role="img" aria-label="Schematic map of Bengaluru startup areas drawn as two metro lines">
+      <path class="line violet draw" pathLength="1" d="M450 40 V160 L400 210 V270 L340 330 V400"/>
+      <path class="line green draw l2" pathLength="1" d="M150 40 V100 L200 150 V330 L150 380 V400"/>
+      <path class="line yellow draw l3" pathLength="1" d="M200 270 H400"/>
+      {% for name, x, y in violet %}
+      <a class="stn{% if name == 'HSR Layout' %} hub{% endif %}" href="{{ url_for('map_page', location=name) }}" style="--i: {{ loop.index0 + 3 }}">
+        <title>{{ name }}</title><circle cx="{{ x }}" cy="{{ y }}" r="9"/><text x="{{ x + 20 }}" y="{{ y + 5 }}">{{ name }}</text></a>
+      {% endfor %}
+      {% for name, x, y in green %}
+      <a class="stn{% if name == 'Koramangala' %} hub{% endif %}" href="{{ url_for('map_page', location=name) }}" style="--i: {{ loop.index0 }}">
+        <title>{{ name }}</title><circle cx="{{ x }}" cy="{{ y }}" r="9"/><text x="{{ x - 20 }}" y="{{ y + 5 }}" text-anchor="end">{{ name }}</text></a>
+      {% endfor %}
+    </svg>
+    <figcaption>A schematic, not to scale. Select a station to see that area's startups.</figcaption>
+  </figure>
+</section>
+
+<section class="home-section">
+  <h2>Browse by sector</h2>
+  <div class="chips">
+    {% for sector in ["AI/ML", "AgriTech", "CleanTech", "DeepTech", "E-commerce", "EdTech", "FinTech", "HealthTech", "Mobility", "SaaS"] %}
+    <a href="{{ url_for('map_page', sector=sector) }}">{{ sector }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if not current_user.is_authenticated %}
+<section class="home-section join">
+  <div>
+    <h2>Exploring?</h2>
+    <p>Create a user account to save the startups you want to follow and find them again in one list.</p>
+  </div>
+  <div>
+    <h2>Building a startup?</h2>
+    <p>Create a startup account, add your company, and it goes on the map once an admin approves it.</p>
+    <p><a href="{{ url_for('register') }}">Choose your account type</a></p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

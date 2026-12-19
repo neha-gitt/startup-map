@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card formcard">
+  <h2>Create an account</h2>
+  <form method="post" action="{{ url_for('register') }}">
+    <label>I am registering as</label>
+    <select name="role">
+      <option value="user">A user (explore the map and save favorites)</option>
+      <option value="startup">A startup (add and manage my startup)</option>
+    </select>
+    <label>Email</label><input type="email" name="email" required>
+    <label>Password (at least 8 characters)</label><input type="password" name="password" minlength="8" required>
+    <p><button class="btn">Register</button></p>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
+{% endblock %}
