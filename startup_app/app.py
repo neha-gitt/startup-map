@@ -13,12 +13,15 @@ from folium.plugins import HeatMap, MarkerCluster
 from markupsafe import escape
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from dotenv import load_dotenv
+load_dotenv()
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-change-me")
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-    "DATABASE_URL", "mysql+pymysql://root:password@localhost/startup_map")
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["DATABASE_URL"]
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"  # blocks cross-site form attacks
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax" # blocks cross-site form attacks
 
 SECTORS = ["AI/ML", "AgriTech", "CleanTech", "DeepTech", "E-commerce",
            "EdTech", "FinTech", "HealthTech", "Mobility", "SaaS"]
